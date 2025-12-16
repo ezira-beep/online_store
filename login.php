@@ -15,12 +15,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $user = $stmt->fetch();
 
         if (password_verify($password, $user['password'])) {
-            // Login success
+            
             $_SESSION["user_id"] = $user["id"];
             $_SESSION["user_name"] = $user["name"];
             $_SESSION["is_admin"] = $user["is_admin"];
 
-            // Redirect based on role
             if ($user["is_admin"] == 1) {
                 header("Location: admin/dashboard.php");
                 exit;

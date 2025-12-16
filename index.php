@@ -2,7 +2,6 @@
 require 'db.php';
 include 'header.php';
 
-// Fetch featured products
 $stmt = $pdo->query("SELECT * FROM products ORDER BY id DESC LIMIT 4");
 $featured = $stmt->fetchAll();
 ?>
